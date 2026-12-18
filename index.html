@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>အလေးချိန် ပြောင်းစက် — ကိုပိုင်</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#13110f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="အလေးချိန်" />
+  <style>
+    :root {
+      --bg: #13110f;
+      --card: #1e1a17;
+      --card-2: #28221e;
+      --text: #f6efe6;
+      --muted: #b9aa9a;
+      --accent: #e09f3e;
+      --accent-2: #9e2a2b;
+      --border: rgba(246, 239, 230, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Myanmar", sans-serif;
+      background: radial-gradient(circle at top, #2a211b, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 18px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, rgba(224,159,62,0.18), rgba(158,42,43,0.16));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    input, select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: rgba(224,159,62,0.14);
+      border-color: rgba(224,159,62,0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat .label { color: var(--muted); font-size: 0.82rem; }
+    .stat .val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .price-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 560px) { .price-box { grid-template-columns: 1fr; } }
+    .note { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>အလေးချိန် ပြောင်းစက် (ကိုပိုင် • ရဲဦးထွက်)</h1>
+      <p>ကျပ်သား၊ ပိဿာ၊ မူး (မစ်)၊ ပဲ၊ ဂရမ်၊ kg နဲ့ ပေါင်ကို ချက်ချင်းတွက်ချက်ပါ · 09782335061 / 09671834492</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <input id="amount" type="number" step="any" value="1" placeholder="ပမာဏ ထည့်ပါ" />
+        <select id="unit">
+          <option value="viss">ပိဿာ (Viss)</option>
+          <option value="tical" selected>ကျပ်သား (Kyatthar)</option>
+          <option value="muu">မူး / မစ် (1/10 ကျပ်သား)</option>
+          <option value="pae">ပဲ (1/6 ကျပ်သား)</option>
+          <option value="kg">ကီလိုဂရမ် (kg)</option>
+          <option value="g">ဂရမ် (g)</option>
+          <option value="lb">ပေါင် (lb)</option>
+        </select>
+      </div>
+
+      <div class="presets">
+        <button class="preset-btn" onclick="setVal(1, 'viss')">၁ ပိဿာ</button>
+        <button class="preset-btn" onclick="setVal(50, 'tical')">၅၀ ကျပ်သား</button>
+        <button class="preset-btn" onclick="setVal(10, 'tical')">၁၀ ကျပ်သား</button>
+        <button class="preset-btn" onclick="setVal(1, 'kg')">၁ kg</button>
+        <button class="preset-btn" onclick="setVal(500, 'g')">၅၀၀ g</button>
+        <button class="preset-btn" onclick="setVal(1, 'muu')">၁ မူး</button>
+      </div>
+
+      <div class="grid" id="results"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;">အလေးချိန်အလိုက် ဈေးနှုန်း ခန့်မှန်းတွက်ချက်ရန်</h3>
+      <div class="price-box">
+        <input id="ratePerKg" type="number" step="any" placeholder="ဈေးနှုန်း ထည့်ပါ" />
+        <select id="rateBasis">
+          <option value="kg">၁ kg ဈေး</option>
+          <option value="viss">၁ ပိဿာ ဈေး</option>
+          <option value="tical">၁ ကျပ်သား ဈေး</option>
+        </select>
+      </div>
+      <div class="stat" style="margin-top:10px;">
+        <div class="label">တွက်ထားတဲ့ အလေးချိန်အတွက် ခန့်မှန်းတန်ဖိုး</div>
+        <div class="val" id="totalPrice">—</div>
+      </div>
+      <div class="note">မှတ်ချက်- မြန်မာရိုးရာ အလေးချိန်တွင် ၁ ပိဿာ = ၁.၆၃၂၉၃ kg ဖြင့် တွက်ထားပါသည်။</div>
+    </div>
+  </div>
+
+  <script>
+    const GRAMS_PER_VISS = 1632.93;
+    const GRAMS_PER_TICAL = GRAMS_PER_VISS / 100;
+    const GRAMS_PER_MUU = GRAMS_PER_TICAL / 10;
+    const GRAMS_PER_PAE = GRAMS_PER_TICAL / 6;
+
+    const toGrams = {
+      viss: v => v * GRAMS_PER_VISS,
+      tical: v => v * GRAMS_PER_TICAL,
+      muu: v => v * GRAMS_PER_MUU,
+      pae: v => v * GRAMS_PER_PAE,
+      kg: v => v * 1000,
+      g: v => v,
+      lb: v => v * 453.59237
+    };
+
+    const amountEl = document.getElementById('amount');
+    const unitEl = document.getElementById('unit');
+    const resultsEl = document.getElementById('results');
+    const rateEl = document.getElementById('ratePerKg');
+    const basisEl = document.getElementById('rateBasis');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    function fmt(n) {
+      if (!isFinite(n)) return '0';
+      return Number(n).toLocaleString('en-US', { maximumFractionDigits: 3 });
+    }
+
+    function setVal(amt, unit) {
+      amountEl.value = amt;
+      unitEl.value = unit;
+      render();
+    }
+
+    function render() {
+      const amt = parseFloat(amountEl.value) || 0;
+      const g = toGrams[unitEl.value](amt);
+
+      const items = [
+        ['ပိဿာ (Viss)', g / GRAMS_PER_VISS],
+        ['ကျပ်သား (Kyatthar)', g / GRAMS_PER_TICAL],
+        ['မူး / မစ်', g / GRAMS_PER_MUU],
+        ['ပဲ', g / GRAMS_PER_PAE],
+        ['ကီလိုဂရမ် (kg)', g / 1000],
+        ['ဂရမ် (g)', g],
+        ['ပေါင် (lb)', g / 453.59237]
+      ];
+
+      resultsEl.innerHTML = items.map(([label, val]) => `
+        <div class="stat">
+          <div class="label">${label}</div>
+          <div class="val">${fmt(val)}</div>
+        </div>
+      `).join('');
+
+      const rate = parseFloat(rateEl.value);
+      if (!isNaN(rate) && rate > 0) {
+        const basisGrams = toGrams[basisEl.value](1);
+        const total = (g / basisGrams) * rate;
+        totalPriceEl.textContent = fmt(total);
+      } else {
+        totalPriceEl.textContent = '—';
+      }
+    }
+
+    [amountEl, unitEl, rateEl, basisEl].forEach(el => el.addEventListener('input', render));
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
