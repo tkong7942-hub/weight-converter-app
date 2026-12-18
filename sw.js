@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weight-converter-v3';
+const CACHE_NAME = 'weight-converter-v4';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', event => {
